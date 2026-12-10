@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El experimento de la lámina de oro de Rutherford</title>
+<meta name="claude:search" content="Simulador interactivo en español del experimento de la lámina de oro de Rutherford: partículas alfa que atraviesan una lámina de oro y producen destellos en una pantalla fluorescente. Con zoom continuo del montaje a la lámina y a los átomos, tres trayectorias de ejemplo cerca de un núcleo y preguntas para la clase. Fondo claro, pensado para proyectar. También conocido como modelo nuclear del átomo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17263a;--mut:#4b5d73;--line:#c9d5e3;--acc:#2b6fd6;--accT:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121922;--card:#1b2531;--ink:#edf3fa;--mut:#a9b8c9;--line:#34455a;--acc:#5b97f0;--accT:#0b1420}}
+:root[data-theme="dark"]{--bg:#121922;--card:#1b2531;--ink:#edf3fa;--mut:#a9b8c9;--line:#34455a;--acc:#5b97f0;--accT:#0b1420}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(15px,1.25vw,19px)/1.35 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+#app{position:relative;max-width:1500px;margin:0 auto;padding:8px 14px 14px;display:flex;flex-direction:column;gap:8px;min-height:100dvh;box-sizing:border-box}
+header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(1.05rem,1.9vw,1.6rem);margin:0}
+.bar,.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,summary{font:inherit;font-weight:700;min-height:42px;padding:.25em .85em;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;box-sizing:border-box}
+summary{display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+details[open]>summary,button[aria-pressed="true"]{background:var(--acc);color:var(--accT)}
+button:disabled{opacity:.4;cursor:not-allowed}
+main{flex:none;display:flex;flex-direction:column;gap:8px}
+#stage{position:relative;height:52dvh;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#note{position:absolute;left:10px;bottom:10px;max-width:70%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:600;color:var(--mut)}
+#note[hidden]{display:none}
+.pn{display:flex;flex-direction:column;gap:8px;min-height:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.box button{flex:1 1 130px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600}.chk input{width:22px;height:22px}
+.zs input{width:100%;accent-color:var(--acc)}.tk{display:flex;justify-content:space-between;font-size:.85em;color:var(--mut);font-weight:600}
+#ex{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:8px 12px;flex:1;min-height:5.5em}
+#exT{font-weight:700;color:var(--acc)}
+.qb{position:absolute;right:14px;top:54px;width:min(560px,calc(100% - 28px));max-height:72dvh;overflow:auto;z-index:5;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:6px 14px 12px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.qb p{margin:6px 0}.qb .ans{border-left:5px solid var(--acc);padding:4px 10px;background:var(--bg);border-radius:8px}
+.qb [hidden]{display:none}
+@media (min-width:900px) and (min-height:520px){#app{height:100dvh;min-height:0}main{flex:1;min-height:0;flex-direction:row}#stage{flex:1;height:auto;min-width:0}.pn{width:340px;flex:none;overflow:auto}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<h1>El experimento de la lámina de oro de Rutherford</h1>
+<div class="bar"><button id="bPa">Pausar</button><button id="bRs">Reiniciar</button><button id="bFs">Pantalla completa</button>
+<details id="qs"><summary>Preguntas para la clase</summary><div class="qb">
+<p><b>1. Antes de lanzar el haz:</b> ¿Qué crees que pasará cuando las partículas alfa lleguen a la lámina de oro?</p>
+<button data-r="0">Mostrar respuesta</button><p class="ans" hidden>Con el modelo de átomo de aquel momento (la carga positiva repartida por todo el átomo) se esperaba que casi todas las partículas atravesaran la lámina con desviaciones muy pequeñas.</p>
+<p><b>2. Después de observar los destellos:</b> ¿Dónde aparecen casi todos? ¿Qué tiene de sorprendente que alguno aparezca hacia atrás?</p>
+<button data-r="1">Mostrar respuesta</button><p class="ans" hidden>Casi todos aparecen al frente, con muy poca desviación. Que alguna partícula rebote hacia atrás sorprendió mucho: es como lanzar una pelota pesada contra una hoja de papel y que vuelva. Hace falta algo muy pequeño, pesado y con carga positiva.</p>
+<p><b>3. Tras usar el zoom:</b> ¿Cómo explica un núcleo positivo y muy pequeño que casi todas las partículas sigan hacia delante y que unas pocas se desvíen mucho?</p>
+<button data-r="2">Mostrar respuesta</button><p class="ans" hidden>Como el núcleo es diminuto, casi todas las partículas pasan lejos de él y apenas notan su repulsión. Solo las pocas que pasan muy cerca de un núcleo (+) se desvían mucho, y las que van casi de frente pueden volver hacia atrás.</p>
+<p><b>Conclusión</b></p><button data-r="3">Mostrar conclusión</button><p class="ans" hidden>Los resultados llevaron a Rutherford a proponer que el átomo es, en su mayor parte, espacio vacío. La carga positiva y casi toda la masa se concentran en un núcleo muy pequeño.</p>
+</div></details></div>
+</header>
+<main>
+<div id="stage"><canvas id="cv" aria-label="Montaje del experimento de Rutherford con zoom hasta los átomos de oro"></canvas><div id="note" hidden>Vista esquemática. Los núcleos están ampliados para que se puedan ver</div></div>
+<div class="pn">
+<div class="box"><div class="grp"><button id="bOne">Lanzar una partícula</button><button id="bBeam">Lanzar un haz</button></div>
+<label class="chk"><input type="checkbox" id="cTr" checked> Mostrar trayectorias</label></div>
+<div class="box"><div class="grp"><button id="bZoom">Ampliar la lámina</button><button id="bBack">Volver al montaje</button></div>
+<div class="zs"><input type="range" id="zr" min="0" max="2" step="0.01" value="0" aria-label="Nivel de ampliación"><div class="tk"><span>Montaje</span><span>Lámina</span><span>Átomos</span></div></div></div>
+<div class="box"><b>En la vista atómica, lanzar:</b><div class="grp" id="gAt"><button data-c="far">Lejos del núcleo</button><button data-c="near">Cerca del núcleo</button><button data-c="head">Casi de frente</button></div>
+<button id="bDet">Ver dónde se detecta</button></div>
+<section id="ex" aria-live="polite"><span id="exT"></span> <span id="exB"></span></section>
+</div>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#cv'),g=cv.getContext('2d');
+const FX=600,FY=290,R=215,GAP=.17,SX=95,NX=FX-4.5,NY=FY,A=.1,V0=4,DT=.002,D=Math.PI/180;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=u=>u*u*(3-2*u);
+let W=1,H=1,dpr=1,C={card:'#fff',ink:'#17263a'},S,z,zt,stage,drag=false,prev=performance.now(),key='';
+function init(){S={parts:[],fl:[],queue:0,qt:0,traj:true,paused:false,demo:null,pend:null,last:null,st:{n:0,f:0,s:0,b:0},clock:0};z=0;zt=0;stage=0;
+$('#zr').value=0;$('#cTr').checked=true;$('#bPa').textContent='Pausar';$('#bPa').setAttribute('aria-pressed',false);
+document.querySelectorAll('[data-r]').forEach(b=>{b.nextElementSibling.hidden=true;b.textContent=b.dataset.r==3?'Mostrar conclusión':'Mostrar respuesta'})}
+function readC(){const cs=getComputedStyle(document.documentElement);C={card:cs.getPropertyValue('--card').trim()||'#fff',ink:cs.getPropertyValue('--ink').trim()||'#17263a'}}
+function resize(){const r=$('#stage').getBoundingClientRect();dpr=window.devicePixelRatio||1;W=Math.max(200,r.width);H=Math.max(160,r.height);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);readC()}
+new ResizeObserver(resize).observe($('#stage'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>setTimeout(readC,50));
+function cam(){const s0=Math.min(W/1000,H/580),s1=9,s2=72;let u,s,cx;
+if(z<=1){u=sm(z);s=Math.exp(Math.log(s0)+(Math.log(s1)-Math.log(s0))*u);cx=500+(FX-500)*u}
+else{u=sm(z-1);s=Math.exp(Math.log(s1)+(Math.log(s2)-Math.log(s1))*u);cx=FX+(NX+3-FX)*u}
+return{s,cx,cy:FY}}
+function sample(){const r=Math.random();let t;if(r<.93)t=Math.random()*5;else if(r<.97)t=5+Math.random()*30;else if(r<.99)t=35+Math.random()*55;else t=100+Math.random()*60;return(Math.random()<.5?-1:1)*t*D}
+function spawn(phi,hl){S.parts.push({phi,hl,d:0,L1:FX-(SX+30),L2:R-6})}
+function launchDemo(kind){const b={far:1.5,near:.4,head:.03}[kind],k=A*V0*V0;let x=NX-4.4,y=NY-b,vx=V0,vy=0;const pts=[{x,y,vx,vy}];
+for(let n=0;n<9000;n++){const dx=x-NX,dy=y-NY,r2=dx*dx+dy*dy,r=Math.sqrt(r2),a=k/(r2*r);vx+=a*dx*DT;vy+=a*dy*DT;x+=vx*DT;y+=vy*DT;pts.push({x,y,vx,vy});if(r>10&&n>50)break}
+S.demo={pts,t:0,i:0,done:false,phi:0};S.last=kind;S.pend=null}
+function step(dt){const d=zt-z;if(Math.abs(d)>1e-3){const v=Math.min(.55,.12+Math.abs(d)*.9);z+=Math.sign(d)*Math.min(Math.abs(d),v*dt)}else z=zt;
+const ns=z<.5?0:z<1.5?1:2;if(ns!==stage){stage=ns;if(S.pend===null)S.last='st'+ns}
+if(S.paused)return;S.clock+=dt;const ts=Math.pow(.12,z/2);
+if(S.pend!==null&&z<.08){spawn(S.pend,true);S.pend=null;S.last='det'}
+if(S.queue>0){S.qt-=dt;if(S.qt<=0){spawn(sample(),false);S.queue--;S.qt=.07}}
+S.parts=S.parts.filter(p=>{p.d+=520*ts*dt;if(p.d<p.L1+p.L2)return true;
+const deg=Math.abs(p.phi)/D,st=S.st;st.n++;if(deg<30)st.f++;else if(deg<90)st.s++;else st.b++;
+S.fl.push({x:FX+(R-4)*Math.cos(p.phi),y:FY+(R-4)*Math.sin(p.phi),phi:p.phi,age:0,life:p.hl?90:6,hl:p.hl});return false});
+S.fl.forEach(f=>f.age+=dt);S.fl=S.fl.filter(f=>f.age<f.life);
+const m=S.demo;if(m&&!m.done){m.t+=dt;m.i=Math.floor(m.t/DT);if(m.i>=m.pts.length-1){m.i=m.pts.length-1;m.done=true;const p=m.pts[m.i];m.phi=Math.atan2(p.vy,p.vx);S.last='done'}}}
+function lab(lines,x,y,al){g.save();const fs=clamp(W/52,15,22);g.font=`700 ${fs}px system-ui,Segoe UI,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';
+let w=0;for(const l of lines)w=Math.max(w,g.measureText(l).width);const lh=fs*1.25,h=lh*lines.length+8;
+g.globalAlpha=al*.92;g.fillStyle=C.card;g.beginPath();(g.roundRect||g.rect).call(g,x-w/2-8,y-h/2,w+16,h,8);g.fill();
+g.globalAlpha=al;g.fillStyle=C.ink;lines.forEach((l,i)=>g.fillText(l,x,y-h/2+4+lh*(i+.5)));g.restore()}
+function draw(){const{s,cx,cy}=cam(),px=1/s,P=(x,y)=>[(x-cx)*s+W/2,(y-cy)*s+H/2];
+g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=C.card;g.fillRect(0,0,W,H);
+g.save();g.translate(W/2,H/2);g.scale(s,s);g.translate(-cx,-cy);
+g.lineWidth=12;g.strokeStyle='#9be0ab';g.beginPath();g.arc(FX,FY,R,Math.PI+GAP,3*Math.PI-GAP);g.stroke();
+g.lineWidth=1.5*px;g.strokeStyle='#3f9a5b';for(const r of[R-6,R+6]){g.beginPath();g.arc(FX,FY,r,Math.PI+GAP,3*Math.PI-GAP);g.stroke()}
+g.fillStyle='#6b7280';g.fillRect(60,262,60,56);g.fillStyle=C.card;g.fillRect(112,FY-4,10,8);g.fillStyle='#6b7280';g.fillRect(340,FY-26,50,18);g.fillRect(340,FY+8,50,18);
+g.fillStyle=`rgba(232,186,52,${1-.45*clamp((s-9)/40,0,1)})`;g.fillRect(FX-6,FY-62,12,124);g.lineWidth=1.5*px;g.strokeStyle='#b8871a';g.strokeRect(FX-6,FY-62,12,124);
+if(s>5){const la=clamp((s-5)/6,0,1),ca=clamp((s-18)/30,0,.6),j0=Math.max(-20,Math.ceil((cy-H/2/s-FY)/3)-1),j1=Math.min(20,Math.floor((cy+H/2/s-FY)/3)+1);
+for(let i=0;i<4;i++)for(let j=j0;j<=j1;j++){const x=NX+3*i,y=FY+3*j;
+if(ca>.01){const gr=g.createRadialGradient(x,y,0,x,y,1.25);gr.addColorStop(0,`rgba(240,190,60,${ca})`);gr.addColorStop(1,'rgba(240,190,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,1.25,0,7);g.fill()}
+g.fillStyle=`rgba(217,54,43,${la})`;g.beginPath();g.arc(x,y,Math.max(.09,2.2*px),0,7);g.fill()}}
+const am=1-sm(clamp((z-1)/.6,0,1));
+if(am>.01){g.globalAlpha=am;g.lineWidth=1.6*px;
+if(S.traj&&(S.parts.length||S.fl.length)){g.strokeStyle='rgba(43,111,214,.4)';g.beginPath();g.moveTo(SX+30,FY);g.lineTo(FX,FY);g.stroke()}
+for(const f of S.fl){const a=1-f.age/f.life;
+if(S.traj){g.strokeStyle=`rgba(43,111,214,${.4*a})`;g.beginPath();g.moveTo(FX,FY);g.lineTo(f.x,f.y);g.stroke()}
+const r=14*px,gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,r);gr.addColorStop(0,`rgba(230,255,140,${a})`);gr.addColorStop(.4,`rgba(150,255,100,${a*.7})`);gr.addColorStop(1,'rgba(150,255,100,0)');g.fillStyle=gr;g.beginPath();g.arc(f.x,f.y,r,0,7);g.fill();
+if(f.hl){g.strokeStyle='#e0561b';g.lineWidth=3*px;g.beginPath();g.arc(f.x,f.y,(26+4*Math.sin(S.clock*6))*px,0,7);g.stroke();g.lineWidth=1.6*px}}
+if(S.traj)for(const p of S.parts){const x=p.d<p.L1?SX+30+p.d:FX+(p.d-p.L1)*Math.cos(p.phi),y=p.d<p.L1?FY:FY+(p.d-p.L1)*Math.sin(p.phi);g.fillStyle='#2b6fd6';g.beginPath();g.arc(x,y,4.5*px,0,7);g.fill()}
+g.globalAlpha=1}
+const m=S.demo,aa=sm(clamp((z-.6)/.8,0,1));
+if(m&&aa>.01){g.globalAlpha=aa;g.strokeStyle='#2b6fd6';g.lineWidth=3*px;g.beginPath();for(let k=0;k<=m.i;k+=4){const p=m.pts[k];k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}g.stroke();
+const p=m.pts[m.i],v=Math.hypot(p.vx,p.vy),ux=p.vx/v,uy=p.vy/v;
+g.fillStyle='#1d4fa8';g.beginPath();g.moveTo(p.x+ux*26*px,p.y+uy*26*px);g.lineTo(p.x+ux*12*px-uy*7*px,p.y+uy*12*px+ux*7*px);g.lineTo(p.x+ux*12*px+uy*7*px,p.y+uy*12*px-ux*7*px);g.fill();
+g.fillStyle='#2b6fd6';g.strokeStyle='#fff';g.lineWidth=2*px;g.beginPath();g.arc(p.x,p.y,7*px,0,7);g.fill();g.stroke();g.globalAlpha=1}
+g.restore();
+const la=1-sm(Math.min(1,z/.6));
+if(la>.02){lab(['Fuente de','partículas alfa'],...P(95,345),la);lab(['Abertura'],...P(315,232),la);lab(['Lámina de oro','(muy fina)'],...P(600,190),la);lab(['Pantalla fluorescente','(sulfuro de zinc)'],...P(600,34),la)}
+const na=sm(clamp((z-1.4)/.5,0,1));
+if(na>.02){let[x,y]=P(NX,NY);lab(['Núcleo de oro (+)'],x,y+32,na);[x,y]=P(NX+3,NY);lab(['Átomo de oro'],x,y+1.25*s+18,na);
+if(m&&!m.done){const p=m.pts[m.i];[x,y]=P(p.x,p.y);lab(['Partícula alfa (+)'],x,y-38,na)}}
+if(S.paused)lab(['En pausa'],70,28,1)}
+function msg(){const st=S.st,m=S.demo;switch(S.last){
+case 'one':return['Partícula lanzada.','Una partícula alfa (+) sale de la fuente, atraviesa la lámina de oro y choca con la pantalla de sulfuro de zinc, que emite un destello justo donde incide.'];
+case 'beam':return['Haz lanzado.',`Destellos: ${st.n}. Al frente: ${st.f}. A los lados: ${st.s}. Hacia atrás: ${st.b}. Observa dónde aparecen.`];
+case 'tr':return S.traj?['Trayectorias visibles.','Ves el recorrido que representa la simulación: la partícula llega a la lámina y sale en línea recta hacia la pantalla.']:['Trayectorias ocultas.','Ahora solo ves lo que se detecta: los destellos en la pantalla fluorescente.'];
+case 'st0':return['Vista del montaje.','Fuente de partículas alfa, lámina de oro muy fina y pantalla fluorescente alrededor. El haz entra por la abertura.'];
+case 'st1':return['La lámina de cerca.','Un fragmento de la lámina: está formada por capas de átomos de oro (los puntos). Sigue acercándote para ver los átomos.'];
+case 'st2':return['Vista atómica.','Ves varios átomos de oro: la región difusa es el átomo y el punto rojo (+), su núcleo. Elige abajo desde dónde lanzar una partícula alfa (+).'];
+case 'far':return['Lejos del núcleo.','La partícula alfa (+) pasa lejos del núcleo (+): la repulsión eléctrica es débil y casi sigue recta.'];
+case 'near':return['Cerca del núcleo.','La repulsión es mayor: la trayectoria se curva y la partícula sale desviada.'];
+case 'head':return['Casi de frente.','La repulsión es enorme: frena la partícula, que cambia de sentido antes de tocar el núcleo y vuelve hacia el lado de la fuente.'];
+case 'done':{const a=Math.round(Math.abs(m.phi)/D);return[a<30?'Casi sin desviarse.':a<90?'Salió desviada.':'Salió hacia atrás.',`Se desvió unos ${a}°. Pulsa «Ver dónde se detecta» para ver el destello de esta misma partícula.`]}
+case 'back':return['Alejando la cámara…','Vuelve al montaje y verás dónde se detecta esa partícula.'];
+case 'det':return['Destello de esa partícula.','El destello marcado con un círculo naranja es el de la partícula que acabas de lanzar: aparece en la dirección por la que salió de la lámina.'];
+default:return['Empieza aquí.','Pulsa «Lanzar una partícula» o «Lanzar un haz» y fíjate dónde aparecen los destellos en la pantalla fluorescente.']}}
+function ui(){const at=z>1.6;document.querySelectorAll('[data-c]').forEach(b=>b.disabled=!at);
+$('#bDet').disabled=!(S.demo&&S.demo.done);$('#bZoom').disabled=zt>=2;$('#bBack').disabled=zt<=0&&z<=.01;
+if(!drag)$('#zr').value=z.toFixed(2);$('#note').hidden=z<1.5;
+const[t,b]=msg(),k=t+b;if(k!==key){key=k;$('#exT').textContent=t;$('#exB').textContent=b}}
+function frame(n){const dt=Math.min(.05,(n-prev)/1000);prev=n;step(dt);draw();ui();requestAnimationFrame(frame)}
+const set=(l,f)=>{f();S.last=l};
+$('#bOne').onclick=()=>set('one',()=>spawn(sample(),false));
+$('#bBeam').onclick=()=>set('beam',()=>{S.queue+=150});
+$('#cTr').onchange=e=>set('tr',()=>S.traj=e.target.checked);
+$('#bZoom').onclick=()=>{zt=2;S.pend=null};
+$('#bBack').onclick=()=>{zt=0;S.pend=null};
+$('#zr').oninput=e=>{drag=true;z=zt=+e.target.value;S.pend=null};
+$('#zr').onchange=e=>{drag=false;zt=Math.round(+e.target.value)};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>launchDemo(b.dataset.c));
+$('#bDet').onclick=()=>{if(S.demo&&S.demo.done){S.pend=S.demo.phi;zt=0;S.last='back'}};
+$('#bPa').onclick=()=>{S.paused=!S.paused;$('#bPa').textContent=S.paused?'Continuar':'Pausar';$('#bPa').setAttribute('aria-pressed',S.paused)};
+$('#bRs').onclick=()=>{init();key=''};
+$('#bFs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){S.last=null;$('#exT').textContent='Pantalla completa no disponible.';$('#exB').textContent='Este navegador no la permite aquí. Prueba con la tecla F11.';key='x'}};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const p=b.nextElementSibling;p.hidden=!p.hidden;b.textContent=p.hidden?(b.dataset.r==3?'Mostrar conclusión':'Mostrar respuesta'):'Ocultar'});
+init();resize();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
